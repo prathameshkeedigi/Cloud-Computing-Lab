@@ -1,0 +1,30 @@
+# Theme: dataviz reference palette (light). Fonts: system UI stack only, so the app works offline (R8).
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#f9f9f9"
+secondaryBackgroundColor = "#f2f2f2"
+textColor = "#191919"
+linkColor = "#1b64be"
+font = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+headingFont = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+codeFont = "Consolas, 'Cascadia Mono', monospace"
+baseFontSize = 14
+baseRadius = "6px"
+buttonRadius = "6px"
+borderColor = "#dcdcdc"
+dataframeBorderColor = "#e7e7e7"
+dataframeHeaderBackgroundColor = "#f4f4f4"
+showWidgetBorder = true
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "full"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+runOnSave = false
+address = "localhost"

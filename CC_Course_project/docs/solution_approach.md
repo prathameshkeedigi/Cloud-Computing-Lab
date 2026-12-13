@@ -1,6 +1,6 @@
 # Solution Approach — Uncertainty-Aware, Safety-Masked Carbon-Aware Dispatcher
 
-Status: implemented and tested (checkpoints C12–C17 in `PROJECT_STATUS.md`). Dashboard and final report are not yet done.
+Status: implemented and tested (checkpoints C12–C17 in `PROJECT_STATUS.md`). Dashboard done (`dashboard/`, checkpoint C18); the final report is not yet done.
 
 ## 1. Problem
 
@@ -50,7 +50,7 @@ Saving in total CO₂ versus `place_now`, which places each job in the cleanest 
 |---|---|---|---|---|
 | run_now_home (no carbon awareness) | −15.07 % | −8.73 % | −2.60 % | `solution/results/baselines_aci.csv` |
 | greedy_point (point forecast, runtime = ŵ) | 1.21 % | 2.26 % | 3.64 % | same |
-| **greedy_ua (this work, rule)** | 2.02 % | **4.83 %** | **6.67 %** | same |
+| **greedy_ua (this work, rule)** | 2.01 % | **4.83 %** | **6.67 %** | same |
 | RL point (3 seeds, mean ± sd) | 2.15 ± 0.09 % | 3.10 ± 0.08 % | 4.68 ± 0.25 % | `solution/results/rl/rl_summary.csv` |
 | **RL uncertainty-aware (this work, 3 seeds)** | **2.17 ± 0.07 %** | 4.18 ± 0.05 % | 6.24 ± 0.00 % | same |
 | Hindsight bound (uses hidden data, not a policy) | 7.15 % | 9.04 % | 11.43 % | `solution/results/baselines_aci.csv` |

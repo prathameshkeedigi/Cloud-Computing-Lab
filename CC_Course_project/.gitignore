@@ -80,3 +80,6 @@ literature_survey/markdown_papers/P31.md
 solution/results/rl/*_s99*
 .pytest_cache/
 solution/results/rl/models/*_s99*
+# Dashboard layout-check output and its Node packages (not results)
+dashboard/tests/screens/
+node_modules/

@@ -1,7 +1,6 @@
 # Carbon-Aware RL Cloud Scheduler (Cloud Computing Course Project)
 
-**Status (2026-12-14):** literature survey, problem statement and **solution (implemented and tested)** are done. Dashboard and final report are next.
-**No implementation yet:** there is no simulator, data pipeline, RL agent, dashboard or result.
+**Status (2026-12-14):** literature survey, problem statement, **solution (implemented and tested)** and **dashboard** are done. The final report is next.
 Full status and verification checkpoints: [`PROJECT_STATUS.md`](PROJECT_STATUS.md).
 
 ---
@@ -59,12 +58,17 @@ uncertainty-aware rule `greedy_ua` **4.83 %**, point-forecast rule 2.26 %, uncer
 point RL 3.10 ± 0.08 %; zero deadline misses. The RL agent does not generalise to an unseen region (G-C not met by RL).
 Sources: `solution/results/baselines_aci.csv`, `solution/results/rl/rl_summary.csv`.
 
+**Dashboard:** a live, hour-by-hour replay of the real simulator (jobs as pods, regions as nodes, the deadline
+safety mask as a taint), plus the full-test evidence read from the result files. How to run it:
+[`dashboard/README.md`](dashboard/README.md).
+
 ## 6. Folder guide
 | Path | Content | State |
 |---|---|---|
-| `PROJECT_STATUS.md` | Current status, known errors, verification checkpoints C1–C17 | Current |
+| `PROJECT_STATUS.md` | Current status, known errors, verification checkpoints C1–C18 | Current |
 | `docs/solution_approach.md` | **The solution: gaps fixed, proofs, results, limits** | Current |
 | `solution/` | Code, tests, processed data, results, trained RL models (see `solution/README.md`) | Current |
+| `dashboard/` | Streamlit live replay and evidence view (see `dashboard/README.md`); requirements in `docs/dashboard_requirements.md` | Current |
 | `reports/Verified_Gaps_and_Problem_Statement.md` | Gaps with evidence, 12-paper set, problem statement | Current |
 | `docs/problem_statement.md` | Formal problem model (what the scheduler knows and does not know, emissions, constraints) | Current |
 | `docs/objectives.md` | RQ1–RQ3, objectives O1–O4 | Current |
