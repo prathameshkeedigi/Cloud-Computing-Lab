@@ -1,5 +1,9 @@
 # System Architecture Documentation
 
+> **Status 2026-12-13:** pre-implementation draft written before the gap revision.
+> - It does not include forecast-uncertainty inputs (G-U1), runtime estimates vs true runtimes (G-U2), or a held-out-region split (G-C).
+> - Current problem: [`../docs/problem_statement.md`](../docs/problem_statement.md).
+
 > [!NOTE]
 > **Status: Architectural Scoping & Specification (Pre-Implementation)**  
 > This directory documents the candidate system architecture, interface specifications, and simulation testbed designs under evaluation for our carbon-aware reinforcement learning scheduler.

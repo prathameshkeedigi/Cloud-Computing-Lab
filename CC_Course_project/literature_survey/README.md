@@ -1,5 +1,10 @@
 # Systematic Literature Survey (SLR)
 
+> **Status 2026-12-13:** the inventory below lists all 31 surveyed papers (P01–P30, F04) plus foundational and survey papers.
+> - **Approved set for the project: 11 papers:** P01, P02, P07, P08, P15, P21, P24, P25, P27, P28, P29. Marked in `papers_master.csv`, column `Approved_Set_2026_12_13`.
+> - `markdown_papers/P22.md` and `P23.md` are AI-written summaries, not converted papers; do not cite them as paper text.
+> - Gaps with line evidence: [`../reports/Verified_Gaps_and_Problem_Statement.md`](../reports/Verified_Gaps_and_Problem_Statement.md).
+
 This directory contains all assets, data extraction notes, screening logs, and synthesis documents for the **Systematic Literature Review (SLR)** on *Carbon-Aware Reinforcement Learning (RL) Schedulers for Dynamic Cloud Workloads*.
 
 ---

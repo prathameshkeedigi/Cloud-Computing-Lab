@@ -29,7 +29,7 @@ lower-carbon electricity. The project studies an RL scheduler that makes this de
 Details, with file and line evidence for every gap: [`reports/Verified_Gaps_and_Problem_Statement.md`](reports/Verified_Gaps_and_Problem_Statement.md).
 
 ## 3. Gaps (verified against paper text)
-- The joint *when + where* decision is **prior work, not a gap**: P21.md line 63; P15.md lines 75, 85; P24.md line 666.
+- The joint *when + where* decision is **prior work, not a gap**: P21.md line 63; P15.md lines 75, 85; P24.md line 668.
 
 | Gap | Statement | Evidence |
 |---|---|---|
@@ -57,10 +57,13 @@ see [`PROJECT_STATUS.md`](PROJECT_STATUS.md) §5.
 | Path | Content | State |
 |---|---|---|
 | `PROJECT_STATUS.md` | Current status, known errors, verification checkpoints | Current |
-| `reports/Verified_Gaps_and_Problem_Statement.md` | Gaps with evidence, 11-paper set, problem statement | **Current** |
-| `reports/Carbon_Aware_RL_Scheduler_Literature_Survey_Report.docx` | 34-page formal survey report | Outdated (old Gap A and problem statement) |
-| `literature_survey/` | Notes, logs, converted papers, survey method (`Literature_Survey_Methodology.md`) | Done; known errors in `PROJECT_STATUS.md` §4 |
-| `project_research/`, `docs/`, `architecture/`, `datasets/` | Earlier planning documents | Written before the gap revision; not current |
+| `reports/Verified_Gaps_and_Problem_Statement.md` | Gaps with evidence, 11-paper set, problem statement | Current |
+| `docs/problem_statement.md` | Formal problem model (what the scheduler knows and does not know, emissions, constraints) | Current |
+| `docs/objectives.md` | RQ1–RQ3, objectives O1–O4 | Current |
+| `reports/Carbon_Aware_RL_Scheduler_Literature_Survey_Report.docx` | 34-page formal survey report | §5 updated; Tables 7–8 and §6 still from the earlier draft (see its revision note) |
+| `literature_survey/` | Notes, logs, converted papers, survey method | Done; approved set marked in `papers_master.csv` |
+| `project_research/proposed_approach.md` | Earlier solution draft | Outdated (marked) |
+| `docs/project_overview.md`, `architecture/`, `datasets/`, `project_research/existing_approaches.md` | Earlier planning documents | Status note at the top of each |
 
 ## 7. Contributors
 - Literature survey: Nilakhs ([@Nilakhs](https://github.com/Nilakhs)).

@@ -1,5 +1,14 @@
 # Proposed Approach: Carbon-Aware Reinforcement Learning Scheduler
 
+> **Status 2026-12-13: OUTDATED DRAFT; kept for history. The solution is not yet designed for the current gaps.**
+> Checked against the current problem ([`../docs/problem_statement.md`](../docs/problem_statement.md)):
+> - G-U1: the state has a point forecast only (§2.1), with no forecast-uncertainty input.
+> - G-U2: no runtime estimate vs true runtime; deadlines and demands only (§2.1).
+> - G-C: no held-out-region test in §4.
+> - It cites P09 and F04 (§3), which are outside the approved 11-paper set.
+> - It plans the Alibaba 2021 *microservice* trace (§4), but the problem covers batch jobs.
+> - The "perfect foresight" baseline (§4) uses future knowledge and may only be reported as a labelled upper bound.
+
 > [!IMPORTANT]
 > **Status: Conceptual Research Direction (Pre-Implementation)**  
 > This document outlines the proposed architectural direction derived from our Systematic Literature Review (SLR) findings across Groups G1, G2, and foundational literature. Final implementation details and algorithm selection will be established upon completion of the full 30-paper survey and candidate gap approval.

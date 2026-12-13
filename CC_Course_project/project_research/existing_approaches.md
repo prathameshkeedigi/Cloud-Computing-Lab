@@ -1,5 +1,10 @@
 # Existing Approaches in Carbon-Aware and RL Cloud Scheduling
 
+> **Status 2026-12-13:** early working summary of all survey groups.
+> - Elastic scaling (P05) is out of the project scope.
+> - The approved paper set is 11 papers (see [`../README.md`](../README.md)).
+> - Per-paper gaps with evidence: [`../reports/Verified_Gaps_and_Problem_Statement.md`](../reports/Verified_Gaps_and_Problem_Statement.md).
+
 *Note: This working document synthesizes the architectural paradigms identified across the survey groups (G1 through G5).*
 
 ## 1. Non-RL Carbon-Aware Schedulers (G1)

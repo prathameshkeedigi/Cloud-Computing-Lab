@@ -1,5 +1,10 @@
 # Systematic Literature Survey Report: Carbon-Aware Reinforcement Learning Schedulers for Dynamic Cloud Workloads
 
+> **Status 2026-12-13:** the teammate's synthesis over 31 papers, kept as the full survey record.
+> - The project now uses an approved set of **11 papers**.
+> - The gaps in §8 are superseded by the verified gaps G-U1, G-U2 and G-C: [`../reports/Verified_Gaps_and_Problem_Statement.md`](../reports/Verified_Gaps_and_Problem_Statement.md).
+> - §8 previously announced "four" gaps while listing three; corrected to "three".
+
 **Course Project:** Carbon-Aware Reinforcement Learning (RL) Cloud Scheduler for Dynamic Workloads
 **Survey Corpus:** 30 Core Papers (2021–2026), 4 Foundational Papers, 3 Comprehensive Survey Reviews
 **Methodology Standards:** Kitchenham & Charters (2007) / PRISMA 2020 / Wohlin (2014) Snowballing
@@ -162,7 +167,7 @@ To eliminate hallucination risks from proprietary OCR noise and complex two-colu
 
 ## 8. Common Limitations & Research Gaps
 
-Across the 30 surveyed papers, four critical research gaps persist:
+Across the 30 surveyed papers, three critical research gaps persist:
 1. **Neglect of Carbon Forecast Uncertainty in RL Rewards:** Existing RL schedulers (P15, P18, P21) ingest point carbon forecasts or historical traces directly into the reward function, assuming perfect or near-perfect predictability. Incorporating conformal prediction intervals (P27) into RL policy optimization remains unaddressed.
 2. **Simplified Workload Abstractions in Grid Schedulers:** Papers with high grid fidelity (P23, P24) treat data center workloads as abstract continuous power blocks ($MW$), omitting container launch overheads, DAG dependencies, and microservice tail-latency sensitivity (P30).
 3. **Embodied vs. Operational Carbon Myopia:** Most carbon schedulers focus exclusively on operational emissions (Scope 2), ignoring that frequent aggressive workload shifting and rapid battery cycling accelerate hardware degradation and embodied carbon amortization (Scope 3, highlighted in P03).

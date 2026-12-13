@@ -1,5 +1,9 @@
 # Literature Survey: Method and Instructions
 
+> **Status 2026-12-13:** the survey method below is complete and kept as the record of how papers were found.
+> - Outcome: 31 papers surveyed, then cut to 11 approved papers (keep rules: supports a gap, feeds the implementation, full text available, 2021–2026).
+> - See [`../README.md`](../README.md).
+
 **Course project:** Carbon-Aware Reinforcement Learning (RL) Scheduler for Cloud Workloads (Dynamic)
 **Task:** a literature survey of research papers from the last 5 years.
 **Required for each paper:** the problem, the approach, the methodology, the results and the gap.

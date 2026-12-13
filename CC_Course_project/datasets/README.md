@@ -1,5 +1,9 @@
 # Datasets and Trace Documentation
 
+> **Status 2026-12-13:** planning list written before the gap revision; no dataset has been downloaded or checked.
+> - The Alibaba 2021 trace (P30) is a *microservice* trace; P30 is outside the approved paper set, and the problem covers batch jobs.
+> - Gap G-U1 needs carbon data with **both forecast and actual** values for the same hours. No source below has been verified for that yet.
+
 > [!NOTE]
 > **Status: Scoping & Trace Documentation (Pre-Implementation)**  
 > This directory catalogs the empirical workload traces, simulator inputs, and grid carbon intensity datasets identified during Group G4 and G5 of our Systematic Literature Review. No proprietary or multi-gigabyte trace files are stored directly in this repository.

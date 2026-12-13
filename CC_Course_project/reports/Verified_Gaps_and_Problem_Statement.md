@@ -35,9 +35,9 @@
 ### G3: RL for carbon-aware scheduling (P15–P24, 2023–2026)
 | Gap | Evidence |
 |---|---|
-| The joint *when + where* decision per job **already exists**. P21: "selects, for each pending job, whether to dispatch it immediately to one of N data centers or to defer it to the next decision epoch". P15: each queued job waits, runs locally or migrates, within a user slack. P24: spatial allocation plus temporal workload shift | ✔ P21.md line 63; P15.md lines 75, 85; P24.md line 666. P23: summary only (N) |
+| The joint *when + where* decision per job **already exists**. P21: "selects, for each pending job, whether to dispatch it immediately to one of N data centers or to defer it to the next decision epoch". P15: each queued job waits, runs locally or migrates, within a user slack. P24: spatial allocation plus temporal workload shift | ✔ P21.md line 63; P15.md lines 75, 85; P24.md line 668. P23: summary only (N) |
 | P21's own limitations: 15-minute decision epoch; "assumes accurate job runtime estimation"; suggests adding runtime uncertainty to the MDP state; evaluated in simulation only | ✔ P21.md line 398 |
-| Carbon-forecast **uncertainty** is not in the agent's input. P21's state has a 24-step point forecast plus mean, minimum and time-of-minimum of that forecast, with no error or interval | ✔ P21.md line 205. P15 uses current carbon intensity with no forecast (no "forecast" in P15.md). In P24, "uncertainties" means workload arrivals (P24.md line 666). P16–P20, P22, P23: N |
+| Carbon-forecast **uncertainty** is not in the agent's input. P21's state has a 24-step point forecast plus mean, minimum and time-of-minimum of that forecast, with no error or interval | ✔ P21.md line 205. P15 uses current carbon intensity with no forecast (no "forecast" in P15.md). In P24, "uncertainties" means workload arrivals (P24.md lines 35, 67). P16–P20, P22, P23: N |
 | No test of whether a learned policy transfers to a grid region not used in training. P21 validates on held-out traces of the same regions | ✔ P21.md, P15.md, P24.md: no generalisation or unseen-region test found. P16–P20, P22, P23: N |
 
 ### G4: Carbon-intensity forecasting and uncertainty (P25–P27, 2022–2024)
@@ -77,7 +77,7 @@ Full text in the repository: 7 of 11 (P15, P21, P24, P25, P27, P28, P29). The PD
 
 **1. Context**
 - Cloud batch jobs can be delayed (temporal shifting) or moved to another region (spatial shifting) to run on cleaner electricity.
-- RL schedulers already make this joint "run now / wait / move" decision per job (P21.md line 63; P15.md lines 75, 85; P24.md line 666).
+- RL schedulers already make this joint "run now / wait / move" decision per job (P21.md line 63; P15.md lines 75, 85; P24.md line 668).
 
 **2. What is missing (the gaps)**
 
@@ -127,10 +127,10 @@ Full text in the repository: 7 of 11 (P15, P21, P24, P25, P27, P28, P29). The PD
 
 ## 4. Corrections to earlier documents
 1. `reports/Carbon_Aware_RL_Scheduler_Literature_Survey_Report.docx`:
-   - §5.2 Gap A says "in G3 only P21 decides both". Its own Table 11 lists P23 as "When and where", and the full texts show that P15 (lines 75, 85) and P24 (line 666) also decide both. The joint decision is therefore not a gap (see §2).
+   - §5.2 Gap A says "in G3 only P21 decides both". Its own Table 11 lists P23 as "When and where", and the full texts show that P15 (lines 75, 85) and P24 (line 668) also decide both. The joint decision is therefore not a gap (see §2).
    - §5.3 problem statement: it matches P21's formulation (P21.md line 63). It should be replaced by §3 above.
 2. `literature_survey/Literature_Survey_Report.md` §8 announces "four critical research gaps" but lists three. Its gap list differs from `project_research/candidate_research_gaps.md` and from the Word report.
-3. P25's "9.96 % average MAPE" (used in the teammate report) could not be found in the P25 text. The verified range is 4.80–13.93 % (line 21).
+3. ~~P25's "9.96 % average MAPE" could not be found~~ **Corrected 2026-12-13:** the figure is in P25.md line 67 ("MAPE of 9.96% … across all the regions", averaged over 96 h, direct emission factors); the per-region range is 4.80–13.93 % (line 21). The teammate's number is correct.
 4. All G1 and G2 gap claims rest on notes only. The full texts of key G1/G2 papers should be added before final submission.
 5. `literature_survey/markdown_papers/P22.md` and `P23.md` are AI-written summaries, not converted papers. Their "Limitations" sections contain commentary such as "As typical of IEEE Transactions journal publications, source code … not publicly hosted on GitHub" (P23.md lines 95–98). They must not be cited as paper text.
 6. In the notes, the "Gap stated by the authors" entries are written as quotations but cannot be checked without the PDFs. Some contain LaTeX (for example `$W(N)$` in the P05 note), which suggests a paraphrase rather than an exact quote.
@@ -165,7 +165,7 @@ Full text in the repository: 7 of 11 (P15, P21, P24, P25, P27, P28, P29). The PD
 | P21 MO-PPO spatio-temporal | G3 | 15-minute epoch; assumes accurate runtimes (runtime uncertainty named as future work); simulation only; point forecasts only | ✔ P21.md lines 205, 398 |
 | P22 GAS-MARL | G3 | On-site renewables, not grid carbon; single site; fixed delay steps | N (summary file and note) |
 | P23 Intraday market PPO | G3 | Small 5-bus test system; simplified IT power model | N (summary file and note) |
-| P24 Hierarchical MARL | G3 | Uncertainty handled for workload arrivals, not carbon forecasts; IEEE 33-node simulation | ✔ P24.md line 666 |
+| P24 Hierarchical MARL | G3 | Uncertainty handled for workload arrivals, not carbon forecasts; IEEE 33-node simulation | ✔ P24.md line 668 |
 | P25 CarbonCast | G4 | Forecast error 4.80–13.93 % by region; worse at longer horizons | ✔ P25.md lines 21, 162 |
 | P26 DACF | G4 | Future work: energy exchange between regions, multi-day forecasts | ✔ P26.md line 255 |
 | P27 Uncertainty-aware decarbonization | G4 | Case studies with rules only; real-system benefit left for future work | ✔ P27.md lines 17, 61 |

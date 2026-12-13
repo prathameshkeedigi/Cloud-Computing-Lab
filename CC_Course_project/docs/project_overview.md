@@ -1,5 +1,11 @@
 # Project Overview: Carbon-Aware Reinforcement Learning Scheduler for Dynamic Cloud Workloads
 
+> **Status 2026-12-13:** the phase table below is outdated.
+> - The survey is complete, the gaps are verified and the paper set is cut to 11.
+> - The problem statement is revised ([`problem_statement.md`](problem_statement.md)).
+> - No implementation exists yet.
+> - Current status: [`../PROJECT_STATUS.md`](../PROJECT_STATUS.md).
+
 ## 1. Executive Summary
 This academic research project investigates how **Reinforcement Learning (RL)** and **Deep Reinforcement Learning (DRL)** can be formulated and applied to schedule dynamic cloud computing workloads under time-varying, regionally heterogeneous grid carbon intensity signals. As global cloud computing infrastructures expand, their electricity consumption and associated greenhouse gas emissions have become major environmental challenges. While traditional cloud workload schedulers optimize primarily for operational cost, resource utilization, and Service Level Agreement (SLA) deadlines, carbon-aware schedulers dynamically modulate execution timing (**temporal shifting**) and execution location (**spatial shifting**) to maximize clean, low-carbon electricity utilization without breaching contractual performance bounds.
 
