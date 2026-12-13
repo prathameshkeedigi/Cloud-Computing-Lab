@@ -1,0 +1,4 @@
+model,variant,seed,excluded,D_g,E_kg,saving_vs_place_now_%,miss_rate,overflow,forced,off_home_share,mean_delay_h
+ua_s0_loro_ISNE,ua,0,ISNE,0.0,4173.8178,-2.4162,0.0002,1,680,0.7927,4.1027
+ua_s0_loro_ISNE,ua,0,ISNE,170.0,4238.261,1.7499,0.0,2,48,0.0913,0.3395
+ua_s0_loro_ISNE,ua,0,ISNE,510.0,4343.614,5.0163,0.0,0,21,0.0394,0.1495

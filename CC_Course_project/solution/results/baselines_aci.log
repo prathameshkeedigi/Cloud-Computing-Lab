@@ -1,0 +1,21 @@
+jobs 6575 Q_beta 1.0006
+forecaster   D_g                               policy     E_kg  miss_rate  overflow  forced  off_home_share  mean_delay_h  secs  saving_vs_place_now_%
+       aci   0.0                         run_now_home 4689.440        0.0       1.0     9.0           0.001         0.090   0.3                -15.068
+       aci   0.0                            place_now 4075.350        0.0       0.0     0.0           0.794         0.005   0.5                  0.000
+       aci   0.0                       threshold_home 4603.036        0.0       1.0  1996.0           0.013         5.361   5.4                -12.948
+       aci   0.0                         greedy_point 4025.915        0.0      21.0  2810.0           0.788         8.740   6.8                  1.213
+       aci   0.0                            greedy_ua 3993.243        0.0       9.0  1532.0           0.790         6.607   5.4                  2.015
+       aci   0.0 HINDSIGHT_BOUND (uses hidden values) 3784.078        NaN       NaN     NaN             NaN           NaN   NaN                  7.147
+       aci 170.0                         run_now_home 4690.290        0.0       1.0     9.0           0.001         0.090   0.3                 -8.729
+       aci 170.0                            place_now 4313.748        0.0       0.0     0.0           0.217         0.006   0.5                  0.000
+       aci 170.0                       threshold_home 4617.146        0.0       1.0  1996.0           0.013         5.361   5.4                 -7.033
+       aci 170.0                         greedy_point 4216.478        0.0      12.0  1929.0           0.179         7.051   5.8                  2.255
+       aci 170.0                            greedy_ua 4105.551        0.0       0.0   509.0           0.098         3.616   3.5                  4.826
+       aci 170.0 HINDSIGHT_BOUND (uses hidden values) 3923.859        NaN       NaN     NaN             NaN           NaN   NaN                  9.038
+       aci 510.0                         run_now_home 4691.990        0.0       1.0     9.0           0.001         0.090   0.3                 -2.602
+       aci 510.0                            place_now 4573.008        0.0       0.0     0.0           0.143         0.007   0.5                  0.000
+       aci 510.0                       threshold_home 4645.366        0.0       1.0  1996.0           0.013         5.361   5.4                 -1.582
+       aci 510.0                         greedy_point 4406.735        0.0      17.0  1884.0           0.111         6.928   5.8                  3.636
+       aci 510.0                            greedy_ua 4267.790        0.0       1.0   468.0           0.044         3.431   3.4                  6.674
+       aci 510.0 HINDSIGHT_BOUND (uses hidden values) 4050.469        NaN       NaN     NaN             NaN           NaN   NaN                 11.427
+wrote C:\Users\Asus\Desktop\Cloud-Computing-Lab\CC_Course_project\solution\results\baselines_aci.csv

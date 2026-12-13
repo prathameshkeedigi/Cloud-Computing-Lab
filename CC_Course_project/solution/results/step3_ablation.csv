@@ -1,0 +1,10 @@
+D_g,variant,E_kg,saving_vs_place_now_%
+0.0,"point runtime, no band (greedy_point)",4025.915,1.213
+0.0,"expected runtime, no band",4021.747,1.315
+0.0,expected runtime + band (greedy_ua),3984.037,2.241
+170.0,"point runtime, no band (greedy_point)",4216.478,2.255
+170.0,"expected runtime, no band",4146.914,3.867
+170.0,expected runtime + band (greedy_ua),4122.985,4.422
+510.0,"point runtime, no band (greedy_point)",4406.735,3.636
+510.0,"expected runtime, no band",4329.349,5.328
+510.0,expected runtime + band (greedy_ua),4277.776,6.456

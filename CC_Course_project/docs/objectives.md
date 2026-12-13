@@ -6,7 +6,7 @@
 
 ## 1. Completed objectives
 1. Literature survey (teammate): 31 papers with notes (`../literature_survey/notes/`).
-2. Gap check against full texts, and selection of **11 papers**: P01, P02, P07, P08, P15, P21, P24, P25, P27, P28, P29.
+2. Gap check against full texts, and selection of **12 papers**: P01, P02, P07, P08, P15, P21, P24, P25, P27, P28, P29, P31 (P31, the instructor's paper, added 2026-12-13).
 3. Problem statement derived from the verified gaps G-U1, G-U2 and G-C.
 
 ## 2. Research questions

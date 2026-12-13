@@ -1,0 +1,21 @@
+jobs 6575 Q_beta 1.0006
+forecaster   D_g                               policy     E_kg  miss_rate  overflow  forced  off_home_share  mean_delay_h  secs  saving_vs_place_now_%
+     ridge   0.0                         run_now_home 4689.440        0.0       1.0     9.0           0.001         0.090   0.3                -15.068
+     ridge   0.0                            place_now 4075.350        0.0       0.0     0.0           0.794         0.005   0.5                  0.000
+     ridge   0.0                       threshold_home 4603.036        0.0       1.0  1996.0           0.013         5.361   5.5                -12.948
+     ridge   0.0                         greedy_point 4025.915        0.0      21.0  2810.0           0.788         8.740   6.8                  1.213
+     ridge   0.0                            greedy_ua 3984.037        0.0      12.0   846.0           0.797         5.316   4.8                  2.241
+     ridge   0.0 HINDSIGHT_BOUND (uses hidden values) 3784.078        NaN       NaN     NaN             NaN           NaN   NaN                  7.147
+     ridge 170.0                         run_now_home 4690.290        0.0       1.0     9.0           0.001         0.090   0.3                 -8.729
+     ridge 170.0                            place_now 4313.748        0.0       0.0     0.0           0.217         0.006   0.5                  0.000
+     ridge 170.0                       threshold_home 4617.146        0.0       1.0  1996.0           0.013         5.361   5.4                 -7.033
+     ridge 170.0                         greedy_point 4216.478        0.0      12.0  1929.0           0.179         7.051   6.1                  2.255
+     ridge 170.0                            greedy_ua 4122.985        0.0       1.0   270.0           0.090         2.690   3.2                  4.422
+     ridge 170.0 HINDSIGHT_BOUND (uses hidden values) 3923.859        NaN       NaN     NaN             NaN           NaN   NaN                  9.038
+     ridge 510.0                         run_now_home 4691.990        0.0       1.0     9.0           0.001         0.090   0.3                 -2.602
+     ridge 510.0                            place_now 4573.008        0.0       0.0     0.0           0.143         0.007   0.5                  0.000
+     ridge 510.0                       threshold_home 4645.366        0.0       1.0  1996.0           0.013         5.361   5.5                 -1.582
+     ridge 510.0                         greedy_point 4406.735        0.0      17.0  1884.0           0.111         6.928   5.7                  3.636
+     ridge 510.0                            greedy_ua 4277.776        0.0       1.0   242.0           0.039         2.640   3.0                  6.456
+     ridge 510.0 HINDSIGHT_BOUND (uses hidden values) 4050.469        NaN       NaN     NaN             NaN           NaN   NaN                 11.427
+wrote C:\Users\Asus\Desktop\Cloud-Computing-Lab\CC_Course_project\solution\results\baselines_ridge.csv

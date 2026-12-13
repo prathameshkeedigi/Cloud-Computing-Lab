@@ -1,7 +1,7 @@
 # Systematic Literature Survey Report: Carbon-Aware Reinforcement Learning Schedulers for Dynamic Cloud Workloads
 
 > **Status 2026-12-13:** the teammate's synthesis over 31 papers, kept as the full survey record.
-> - The project now uses an approved set of **11 papers**.
+> - The project now uses an approved set of **12 papers** (11 from this survey plus the instructor's paper P31).
 > - The gaps in §8 are superseded by the verified gaps G-U1, G-U2 and G-C: [`../reports/Verified_Gaps_and_Problem_Statement.md`](../reports/Verified_Gaps_and_Problem_Statement.md).
 > - §8 previously announced "four" gaps while listing three; corrected to "three".
 

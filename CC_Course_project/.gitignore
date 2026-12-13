@@ -67,3 +67,16 @@ datasets/*.csv.gz
 # Local temporary backups
 _backup*/
 scratch/
+
+# Solution: raw downloads (EIA-930 ~90 MB, job log); rebuild with solution/src scripts
+solution/data/raw/
+
+# Instructor's paper (P31): full text not public (unpublished; contains author e-mails). The note in
+# literature_survey/notes/ is public; ask the team for the PDF.
+literature_survey/markdown_papers/P31.md
+# Trained RL models are kept (2.2 MB) as an exception to *.zip
+!solution/results/rl/models/*.zip
+# 4,096-step smoke-test run (not a result)
+solution/results/rl/*_s99*
+.pytest_cache/
+solution/results/rl/models/*_s99*

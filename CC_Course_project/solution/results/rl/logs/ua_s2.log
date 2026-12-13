@@ -1,0 +1,14 @@
+ua_s2 {'steps': 51200, 'calib_E_kg_D170': np.float64(4749.664167331695), 'mins': 2.5617406606674193}
+ua_s2 {'steps': 102400, 'calib_E_kg_D170': np.float64(4749.664167331695), 'mins': 5.064053924878438}
+ua_s2 {'steps': 153600, 'calib_E_kg_D170': np.float64(4751.070397278305), 'mins': 7.551326489448547}
+ua_s2 {'steps': 204800, 'calib_E_kg_D170': np.float64(4751.627326297028), 'mins': 10.202206230163574}
+ua_s2 {'steps': 256000, 'calib_E_kg_D170': np.float64(4761.011090482083), 'mins': 12.829401381810506}
+ua_s2 {'steps': 307200, 'calib_E_kg_D170': np.float64(4758.308842170916), 'mins': 15.29057358900706}
+ua_s2 {'steps': 358400, 'calib_E_kg_D170': np.float64(4770.369411100834), 'mins': 17.737834997971852}
+ua_s2 {'steps': 409600, 'calib_E_kg_D170': np.float64(4775.631582713722), 'mins': 20.195233976840974}
+ua_s2 {'steps': 460800, 'calib_E_kg_D170': np.float64(4775.411004181084), 'mins': 22.713329442342122}
+ua_s2 {'steps': 512000, 'calib_E_kg_D170': np.float64(4772.388660803501), 'mins': 25.229556953907014}
+model variant  seed excluded   D_g     E_kg  saving_vs_place_now_%  miss_rate  overflow  forced  off_home_share  mean_delay_h
+ua_s2      ua     2     none   0.0 3985.044                  2.216        0.0         2     716           0.791         4.318
+ua_s2      ua     2     none 170.0 4132.098                  4.211        0.0         1      51           0.091         0.350
+ua_s2      ua     2     none 510.0 4287.719                  6.239        0.0         0      23           0.040         0.157

@@ -1,0 +1,4 @@
+model,variant,seed,excluded,D_g,E_kg,saving_vs_place_now_%,miss_rate,overflow,forced,off_home_share,mean_delay_h
+ua_s0_loro_TVA,ua,0,TVA,0.0,4256.3941,-4.4424,0.0,1,20,0.7635,0.8798
+ua_s0_loro_TVA,ua,0,TVA,170.0,4330.9073,-0.3978,0.0,0,17,0.09,0.2123
+ua_s0_loro_TVA,ua,0,TVA,510.0,4332.2395,5.265,0.0,0,15,0.0395,0.1422

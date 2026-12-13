@@ -1,0 +1,19 @@
+forecaster,D_g,policy,E_kg,miss_rate,overflow,forced,off_home_share,mean_delay_h,secs,saving_vs_place_now_%
+seasonal,0.0,run_now_home,4689.5112,0.0,1.0,9.0,0.0008,0.0906,0.3,-14.8729
+seasonal,0.0,place_now,4082.3479,0.0,0.0,0.0,0.791,0.0049,0.5,0.0
+seasonal,0.0,threshold_home,4648.4766,0.0003,2.0,1991.0,0.0108,5.5615,6.1,-13.8677
+seasonal,0.0,greedy_point,4007.8328,0.0002,24.0,3297.0,0.7886,9.195,7.6,1.8253
+seasonal,0.0,greedy_ua,4026.975,0.0002,32.0,3468.0,0.7932,9.4531,7.0,1.3564
+seasonal,0.0,HINDSIGHT_BOUND (uses hidden values),3784.0783,,,,,,,7.3063
+seasonal,170.0,run_now_home,4690.3612,0.0,1.0,9.0,0.0008,0.0906,0.2,-8.4565
+seasonal,170.0,place_now,4324.6473,0.0,0.0,0.0,0.2158,0.007,0.5,0.0
+seasonal,170.0,threshold_home,4660.5466,0.0003,2.0,1991.0,0.0108,5.5615,5.3,-7.7671
+seasonal,170.0,greedy_point,4211.6158,0.0002,11.0,1848.0,0.1913,7.2172,5.5,2.6137
+seasonal,170.0,greedy_ua,4154.146,0.0002,9.0,1668.0,0.1019,7.0275,5.1,3.9425
+seasonal,170.0,HINDSIGHT_BOUND (uses hidden values),3923.8592,,,,,,,9.2675
+seasonal,510.0,run_now_home,4692.0612,0.0,1.0,9.0,0.0008,0.0906,0.2,-2.4484
+seasonal,510.0,place_now,4579.9263,0.0,0.0,0.0,0.1436,0.007,0.5,0.0
+seasonal,510.0,threshold_home,4684.6866,0.0003,2.0,1991.0,0.0108,5.5615,5.4,-2.2874
+seasonal,510.0,greedy_point,4413.4179,0.0002,11.0,1709.0,0.1177,7.0029,5.2,3.6356
+seasonal,510.0,greedy_ua,4309.7628,0.0002,9.0,1586.0,0.0506,6.7938,5.0,5.8989
+seasonal,510.0,HINDSIGHT_BOUND (uses hidden values),4050.4691,,,,,,,11.5604

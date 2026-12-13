@@ -1,0 +1,21 @@
+jobs 6575 Q_beta 1.0006
+forecaster   D_g                               policy     E_kg  miss_rate  overflow  forced  off_home_share  mean_delay_h  secs  saving_vs_place_now_%
+  seasonal   0.0                         run_now_home 4689.511        0.0       1.0     9.0           0.001         0.091   0.3                -14.873
+  seasonal   0.0                            place_now 4082.348        0.0       0.0     0.0           0.791         0.005   0.5                  0.000
+  seasonal   0.0                       threshold_home 4648.477        0.0       2.0  1991.0           0.011         5.562   6.1                -13.868
+  seasonal   0.0                         greedy_point 4007.833        0.0      24.0  3297.0           0.789         9.195   7.6                  1.825
+  seasonal   0.0                            greedy_ua 4026.975        0.0      32.0  3468.0           0.793         9.453   7.0                  1.356
+  seasonal   0.0 HINDSIGHT_BOUND (uses hidden values) 3784.078        NaN       NaN     NaN             NaN           NaN   NaN                  7.306
+  seasonal 170.0                         run_now_home 4690.361        0.0       1.0     9.0           0.001         0.091   0.2                 -8.457
+  seasonal 170.0                            place_now 4324.647        0.0       0.0     0.0           0.216         0.007   0.5                  0.000
+  seasonal 170.0                       threshold_home 4660.547        0.0       2.0  1991.0           0.011         5.562   5.3                 -7.767
+  seasonal 170.0                         greedy_point 4211.616        0.0      11.0  1848.0           0.191         7.217   5.5                  2.614
+  seasonal 170.0                            greedy_ua 4154.146        0.0       9.0  1668.0           0.102         7.028   5.1                  3.943
+  seasonal 170.0 HINDSIGHT_BOUND (uses hidden values) 3923.859        NaN       NaN     NaN             NaN           NaN   NaN                  9.268
+  seasonal 510.0                         run_now_home 4692.061        0.0       1.0     9.0           0.001         0.091   0.2                 -2.448
+  seasonal 510.0                            place_now 4579.926        0.0       0.0     0.0           0.144         0.007   0.5                  0.000
+  seasonal 510.0                       threshold_home 4684.687        0.0       2.0  1991.0           0.011         5.562   5.4                 -2.287
+  seasonal 510.0                         greedy_point 4413.418        0.0      11.0  1709.0           0.118         7.003   5.2                  3.636
+  seasonal 510.0                            greedy_ua 4309.763        0.0       9.0  1586.0           0.051         6.794   5.0                  5.899
+  seasonal 510.0 HINDSIGHT_BOUND (uses hidden values) 4050.469        NaN       NaN     NaN             NaN           NaN   NaN                 11.560
+wrote C:\Users\Asus\Desktop\Cloud-Computing-Lab\CC_Course_project\solution\results\baselines_seasonal.csv

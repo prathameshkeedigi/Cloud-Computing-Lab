@@ -29,6 +29,7 @@ P27,"Li et al., 'Uncertainty-Aware Decarbonization for Datacenters'",https://hot
 P28,"Yeh et al., 'SustainGym: Reinforcement Learning Environments for Sustainable Energy Systems'",10.48550/arXiv.2311.04481,2023,NeurIPS Datasets & Benchmarks,Conference,G5,Standardized RL benchmark / DatacenterEnv,8.0,Yes,Yes
 P29,"Wiesner et al., 'Vessim: A Testbed for Carbon-Aware Applications and Systems'",10.48550/arXiv.2306.09774,2024,HotCarbon,Workshop,G5,Co-simulation testbed / Carbon APIs,7.5,Yes,Yes
 P30,"Luo et al., 'Characterizing Microservice Dependency and Performance: Alibaba Trace Analysis'",10.1145/3472883.3487003,2021,ACM SoCC,Conference,G5,Microservice trace dataset / Alibaba 2021,7.0,Yes,No
+P31,"Kumar and Sadiq, 'Where Carbon-Aware Migration Actually Applies: Measuring the Contested Regime, and Deciding Within It' (GreenShift)",Not published; PDF supplied by course instructor,Not stated in PDF,Not stated in PDF,Manuscript,G1,Spatial migration / Survival analysis / Conformal risk control,Not scored,Yes,Yes
 F01,"Mao et al., 'Resource Management with Deep Reinforcement Learning'",10.1145/3005745.3005750,2016,ACM HotNets,Conference,Foundational,DeepRM / Seminal RL cloud scheduling,8.0,Yes,No
 F02,"Mao et al., 'Learning Scheduling Algorithms for Data Processing Clusters'",10.1145/3341302.3342080,2019,ACM SIGCOMM,Conference,Foundational,Decima / Seminal DAG cluster scheduling,8.0,Yes,No
 F03,"Tirmazi et al., 'Borg: the Next Generation'",10.1145/3342195.3387517,2020,ACM EuroSys,Conference,Foundational,Google Borg cluster trace dataset,8.0,Yes,No

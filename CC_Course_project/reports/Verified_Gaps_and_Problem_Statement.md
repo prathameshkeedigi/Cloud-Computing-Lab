@@ -6,20 +6,25 @@
 - ✔ = checked against the full paper text in `literature_survey/markdown_papers/` (file and line given).
 - N = based only on the extraction notes in `literature_survey/notes/`. The full text is not in the repository, so the claim is not verified.
 
-**Coverage of full texts:** 9 of the 31 surveyed papers have a real converted full text (conversion header and reference list):
+**Coverage of full texts:** 10 of the 32 surveyed papers have a real converted full text (conversion header and reference list):
+- G1: P31 (instructor's paper, added 2026-12-13)
 - G3: P15, P21, P24 (3 of 10)
 - G4: P25–P27 (3 of 3)
 - G5: P28–P30 (3 of 3)
 
-`P22.md` and `P23.md` are **summaries, not papers**: no conversion header, no reference list, 1,666 and 1,168 words. They are treated like notes (N). No full text is available for any paper in G1 (P01–P07) or G2 (P08–P14).
+`P22.md` and `P23.md` are **summaries, not papers**: no conversion header, no reference list, 1,666 and 1,168 words. They are treated like notes (N). No full text is available for P01–P07 (G1) or any paper in G2 (P08–P14).
 
 ---
 
 ## 1. Gaps per group
 
-### G1: Carbon-aware scheduling without RL (P01–P07, 2021–2024)
+### G1: Carbon-aware scheduling without RL (P01–P07, 2021–2024; P31)
 | Gap | Evidence |
 |---|---|
+| P31: spatial migration applies only in a *contested* region set (15.9 % of subsets, 23.7 % of pairs); on the full set of each of three grids one region is cleanest in every interval | ✔ P31.md lines 15, 241, 252 |
+| P31: forecast error, not lifetime error, causes most wasted relocations (about 16 : 1); its uncertainty control is a rule with conformal calibration, not a learned policy | ✔ P31.md lines 97–105, 227, 346 |
+| P31: each grid is evaluated on the second half of its own trace; no test on a region the models were not fitted on | ✔ P31.md line 237 (our reading) |
+| P31: a cost-blind PPO baseline raised emissions by 264.31 % | ✔ P31.md lines 302, 317 |
 | Decisions follow fixed rules or explicit models (thresholds, day-ahead plans, solvers); nothing is learned from outcomes | N |
 | The best fixed rule differs between regions and seasons; P07 switches between hand-made rules | N |
 | Mostly one lever at a time: time (P01, P02, P07), place (P06) or scale (P05) | N |
@@ -60,18 +65,18 @@ The joint *when + where* decision is **not** a gap, because P21, P15 and P24 alr
 
 | Our gap | Comes from | Strength |
 |---|---|---|
-| **G-U1: Carbon-forecast uncertainty inside the learned policy.** Forecasts are wrong by 4.8–13.9 % (G4), ignoring this can raise emissions by 5–14 % (P27, rules only), yet no checked G3 RL scheduler gives the agent a measure of forecast uncertainty | G3 + G4 | ✔ for the checked G3 papers; N for P16–P20 |
-| **G-U2: Job-runtime uncertainty.** The closest work (P21) assumes accurate runtimes and names runtime uncertainty as future work | G3 (P21 limitation) | ✔ stated by the authors |
-| **G-C: Generalisation to an unseen grid.** No checked G3 paper tests a learned policy on a region outside its training data. G1 (P07) reports that fixed rules are region-dependent | G3 + G1 | ✔ for the checked G3 papers; N for P07 |
+| **G-U1: Carbon-forecast uncertainty inside the learned policy.** Forecasts are wrong by 4.8–13.9 % (G4), ignoring this can raise emissions by 5–14 % (P27, rules only), forecast error is the main cause of wasted relocations (P31, rules only), yet no checked G3 RL scheduler gives the agent a measure of forecast uncertainty | G3 + G4 + G1 (P31) | ✔ for the checked G3 papers; N for P16–P20 |
+| **G-U2: Job-runtime uncertainty.** The closest work (P21) assumes accurate runtimes and names runtime uncertainty as future work. P31 handles an unobserved lifetime with survival analysis, but in a rule for relocating running workloads, not in an RL scheduler | G3 (P21 limitation); P31 gives a method | ✔ stated by the authors; P31.md lines 173–179, 290 |
+| **G-C: Generalisation to an unseen grid.** No checked G3 paper tests a learned policy on a region outside its training data. G1 (P07) reports that fixed rules are region-dependent. P31 also evaluates each grid only on its own trace, and shows that spatial results are meaningful only in a contested region set | G3 + G1 | ✔ for the checked G3 papers and P31 (line 237); N for P07 |
 
 ---
 
 ## 3. Problem statement
 
-### 3.0 Structured form (approved paper set: 11 papers, 2026-12-13)
+### 3.0 Structured form (approved paper set: 12 papers, 2026-12-13)
 
-**Approved papers:** G1: P01, P02, P07 · G2: P08 · G3: P21, P15, P24 · G4: P25, P27 · G5: P28, P29.
-Full text in the repository: 7 of 11 (P15, P21, P24, P25, P27, P28, P29). The PDFs of P01, P02, P07 and P08 must still be obtained.
+**Approved papers:** G1: P01, P02, P07, P31 · G2: P08 · G3: P21, P15, P24 · G4: P25, P27 · G5: P28, P29.
+Full text in the repository: 8 of 12 (P15, P21, P24, P25, P27, P28, P29, P31). P31 is the course instructor's paper, added 2026-12-13. The PDFs of P01, P02, P07 and P08 must still be obtained.
 
 **Title:** Uncertainty-aware reinforcement learning for carbon-aware temporal and spatial scheduling of cloud batch jobs.
 
@@ -172,4 +177,5 @@ Full text in the repository: 7 of 11 (P15, P21, P24, P25, P27, P28, P29). The PD
 | P28 SustainGym | G5 | One data centre; multi-region planned; limited sustainability dimensions | ✔ P28.md lines 300, 306 |
 | P29 Vessim | G5 | Needs validation against real systems (authors' primary future work) | ✔ P29.md lines 271–273 |
 | P30 Alibaba microservice trace | G5 | No carbon data; call-graph model cannot share nodes between graphs | ✔ P30.md line 535 |
+| P31 GreenShift (instructor's paper) | G1 | Threshold exact only for two regions with an absorbing destination; global-North grids only; emulated link; VM lifetimes, not databases; exchangeability assumed. Our reading: no unseen-region test | ✔ P31.md lines 237, 372, 407, 417 |
 | F04 DRL green task scheduling | G2 (foundational) | Independent tasks; single data centre with on-site renewables | N (note line 53) |

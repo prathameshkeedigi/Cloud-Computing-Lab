@@ -1,0 +1,4 @@
+model,variant,seed,excluded,D_g,E_kg,saving_vs_place_now_%,miss_rate,overflow,forced,off_home_share,mean_delay_h
+ua_s0_loro_ERCO,ua,0,ERCO,0.0,4383.2561,-7.5553,0.0,0,3,0.7163,0.1355
+ua_s0_loro_ERCO,ua,0,ERCO,170.0,4367.9875,-1.2574,0.0,0,12,0.0914,0.1597
+ua_s0_loro_ERCO,ua,0,ERCO,510.0,4391.3728,3.9719,0.0,0,9,0.0394,0.1221

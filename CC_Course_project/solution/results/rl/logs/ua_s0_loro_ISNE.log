@@ -1,0 +1,14 @@
+ua_s0_loro_ISNE {'steps': 51200, 'calib_E_kg_D170': np.float64(4856.025696598612), 'mins': 2.501762541135152}
+ua_s0_loro_ISNE {'steps': 102400, 'calib_E_kg_D170': np.float64(4848.718340025916), 'mins': 5.0281300902366635}
+ua_s0_loro_ISNE {'steps': 153600, 'calib_E_kg_D170': np.float64(4856.025696598612), 'mins': 7.541214323043823}
+ua_s0_loro_ISNE {'steps': 204800, 'calib_E_kg_D170': np.float64(4856.025696598612), 'mins': 10.262854798634846}
+ua_s0_loro_ISNE {'steps': 256000, 'calib_E_kg_D170': np.float64(4884.1789306639175), 'mins': 12.82613301674525}
+ua_s0_loro_ISNE {'steps': 307200, 'calib_E_kg_D170': np.float64(4860.802074096417), 'mins': 15.28985921939214}
+ua_s0_loro_ISNE {'steps': 358400, 'calib_E_kg_D170': np.float64(4859.735046611027), 'mins': 17.684249444802603}
+ua_s0_loro_ISNE {'steps': 409600, 'calib_E_kg_D170': np.float64(4861.032634638416), 'mins': 20.099742539723714}
+ua_s0_loro_ISNE {'steps': 460800, 'calib_E_kg_D170': np.float64(4861.517125096945), 'mins': 22.713837349414824}
+ua_s0_loro_ISNE {'steps': 512000, 'calib_E_kg_D170': np.float64(4860.378298055472), 'mins': 25.180510878562927}
+          model variant  seed excluded   D_g     E_kg  saving_vs_place_now_%  miss_rate  overflow  forced  off_home_share  mean_delay_h
+ua_s0_loro_ISNE      ua     0     ISNE   0.0 4173.818                 -2.416        0.0         1     680           0.793         4.103
+ua_s0_loro_ISNE      ua     0     ISNE 170.0 4238.261                  1.750        0.0         2      48           0.091         0.339
+ua_s0_loro_ISNE      ua     0     ISNE 510.0 4343.614                  5.016        0.0         0      21           0.039         0.150

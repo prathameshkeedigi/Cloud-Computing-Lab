@@ -1,0 +1,4 @@
+model,variant,seed,excluded,D_g,E_kg,saving_vs_place_now_%,miss_rate,overflow,forced,off_home_share,mean_delay_h
+point_s0,point,0,none,0.0,3983.6716,2.2496,0.0,0,19,0.7357,0.476
+point_s0,point,0,none,170.0,4176.741,3.1761,0.0,0,801,0.1617,1.7685
+point_s0,point,0,none,510.0,4363.8015,4.5748,0.0,3,1690,0.0973,3.2657

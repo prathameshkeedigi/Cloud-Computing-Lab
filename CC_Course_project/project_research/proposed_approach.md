@@ -5,7 +5,7 @@
 > - G-U1: the state has a point forecast only (§2.1), with no forecast-uncertainty input.
 > - G-U2: no runtime estimate vs true runtime; deadlines and demands only (§2.1).
 > - G-C: no held-out-region test in §4.
-> - It cites P09 and F04 (§3), which are outside the approved 11-paper set.
+> - It cites P09 and F04 (§3), which are outside the approved 12-paper set.
 > - It plans the Alibaba 2021 *microservice* trace (§4), but the problem covers batch jobs.
 > - The "perfect foresight" baseline (§4) uses future knowledge and may only be reported as a labelled upper bound.
 

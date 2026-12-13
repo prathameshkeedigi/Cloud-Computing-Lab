@@ -1,0 +1,4 @@
+model,variant,seed,excluded,D_g,E_kg,saving_vs_place_now_%,miss_rate,overflow,forced,off_home_share,mean_delay_h
+ua_s0_loro_CISO,ua,0,CISO,0.0,4210.5249,-3.3169,0.0,0,5,0.7697,0.1031
+ua_s0_loro_CISO,ua,0,CISO,170.0,4273.7388,0.9275,0.0,0,15,0.0969,0.1392
+ua_s0_loro_CISO,ua,0,CISO,510.0,4352.9273,4.8126,0.0,0,11,0.0398,0.116
