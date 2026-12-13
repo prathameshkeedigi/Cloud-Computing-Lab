@@ -63,3 +63,4 @@ Each progress step is recorded with how it was checked. "Pass" means the check w
 | C4 | 2026-12-13 | 9 of 11 markdown papers are real full texts | Conversion header and reference list present; P22, P23 have neither (1,666 and 1,168 words) | Pass |
 | C5 | 2026-12-13 | The current design does not cover G-U1, G-U2, G-C | Read `project_research/proposed_approach.md` lines 44–79 | Pass (gaps not covered) |
 | C6 | 2026-12-13 | The joint when + where decision is prior work, not a gap | P21.md line 63; P15.md lines 75, 85; P24.md line 666 | Pass |
+| C7 | 2026-12-13 | README rewritten to match this status; the old README's unverified claims removed (badges, "30/30 complete", uncited percentages) | Every file the README links to exists (path check); every number in it appears in this file or in `reports/Verified_Gaps_and_Problem_Statement.md` | Pass |
