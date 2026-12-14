@@ -18,7 +18,7 @@ if str(DASH) not in sys.path:
 import backend as be     # noqa: E402
 import evidence as ev    # noqa: E402
 
-from components import (REGIONS, badge, fmt_kg, region_legend, kpi_tiles, node_cards, queue_panel,  # noqa: E402
+from components import (REGIONS, badge, fmt_kg, region_legend, kpi_tiles, region_cards, queue_panel,  # noqa: E402
                         started_panel, carbon_chart, co2_chart, esc)
 DEFAULT = {"policy": "greedy_ua", "D": 170.0, "start": "2024-11-04", "days": 3}
 
@@ -98,13 +98,13 @@ def section(title, note=""):
 st.markdown("""
 <div class="app-head">
   <div><div class="h1">Carbon-aware cloud scheduler · live replay</div>
-  <p>Jobs are pods, regions are nodes, and the deadline safety mask is a taint. Each frame is the
-  real simulator running the chosen policy.</p></div>
+  <p>Each hour, the policy decides for every waiting job whether to hold it or start it in one of five
+  grid regions. Each frame is the real simulator running the chosen policy.</p></div>
   <div class="meta"><span class="chip">Test period · Nov–Dec 2024</span><span class="chip">5 US grid regions</span>
   <span class="chip">SDSC-SP2 job trace</span><span class="chip">Forecast · ridge + ACI bands</span></div>
 </div>""", unsafe_allow_html=True)
 
-tab_live, tab_ev, tab_rules = st.tabs(["Live replay", "Evidence · full test period", "Rules and mapping"])
+tab_live, tab_ev, tab_rules = st.tabs(["Live replay", "Evidence · full test period", "Simulation rules"])
 
 with tab_live:
     with st.form("scenario_form", border=False):
@@ -150,8 +150,8 @@ with tab_live:
         s = be.snapshot(tr, k)
 
         st.markdown(kpi_tiles(s, tr, k), unsafe_allow_html=True)
-        section("Regions (nodes)", "Observed carbon intensity in this hour · capacity 128 CPUs per region")
-        st.markdown(node_cards(tr, k, s), unsafe_allow_html=True)
+        section("Regions", "Observed carbon intensity in this hour · capacity 128 CPUs per region")
+        st.markdown(region_cards(tr, k, s), unsafe_allow_html=True)
 
         left, right = st.columns([2.05, 1], gap="medium")
         with left:
@@ -163,15 +163,15 @@ with tab_live:
             section("Decision log", f"{len(s['decisions'])} policy calls this hour")
             d = s["decisions"]
             if len(d):
-                st.dataframe(d.assign(hold=np.where(d.hold_allowed, "Yes", "No (taint)"))[
-                    ["pod", "decision", "hold"]].rename(columns={"pod": "Pod", "decision": "Decision",
+                st.dataframe(d.assign(hold=np.where(d.hold_allowed, "Yes", "No (safety rule)"))[
+                    ["name", "decision", "hold"]].rename(columns={"name": "Job", "decision": "Decision",
                                                                  "hold": "Hold allowed"}),
                     hide_index=True, height=min(212, 35 * (len(d) + 1) + 3), width="stretch")
             else:
                 st.markdown('<div class="panel"><div class="empty">The policy was not asked anything this '
-                            'hour (no pod waiting).</div></div>', unsafe_allow_html=True)
+                            'hour (no job waiting).</div></div>', unsafe_allow_html=True)
         with right:
-            section("Pods (jobs)", "Slack = hours the pod may still wait")
+            section("Jobs", "Slack = hours the job may still wait")
             st.markdown(f'<div class="stack">{queue_panel(s, tr)}{started_panel(s)}</div>',
                         unsafe_allow_html=True)
         b = tr.totals
@@ -242,17 +242,17 @@ with tab_ev:
                     'training and is not affected.</div>', unsafe_allow_html=True)
 
 with tab_rules:
-    section("How the cluster ideas map to this project")
+    section("Simulation rules")
     st.markdown("""
 <table class="rules">
-<tr><th>Kubernetes idea</th><th>Here</th><th>Where in code</th></tr>
-<tr><td>Pod</td><td>One batch job from the SDSC-SP2 trace: CPUs, estimated runtime, deadline, home region</td><td><code>sim.py · JobPublic</code></td></tr>
-<tr><td>Node</td><td>A grid region (CISO, ERCO, ISNE, NYIS, TVA) with 128 CPUs and its own hourly carbon intensity</td><td><code>data.py · REGIONS, CAPACITY</code></td></tr>
-<tr><td>Scheduler</td><td>The policy: each hour, for each waiting pod, HOLD or START in a region</td><td><code>policies.py</code>, <code>rl_env.py</code></td></tr>
-<tr><td>Taint <code>hold=NoSchedule</code></td><td>From the latest safe start ŝ = ⌊d − Q<sub>β</sub>·ŵ⌋ the pod may not wait any longer; HOLD is masked</td><td><code>sim.py · _mask</code></td></tr>
+<tr><th>Rule</th><th>Here</th><th>Where in code</th></tr>
+<tr><td>Job</td><td>One batch job from the SDSC-SP2 trace: CPUs, estimated runtime, deadline, home region</td><td><code>sim.py · JobPublic</code></td></tr>
+<tr><td>Region</td><td>A grid region (CISO, ERCO, ISNE, NYIS, TVA) with 128 CPUs and its own hourly carbon intensity</td><td><code>data.py · REGIONS, CAPACITY</code></td></tr>
+<tr><td>Scheduler (policy)</td><td>Each hour, for each waiting job, HOLD or START in a region</td><td><code>policies.py</code>, <code>rl_env.py</code></td></tr>
+<tr><td>Safety rule (latest safe start)</td><td>From the latest safe start ŝ = ⌊d − Q<sub>β</sub>·ŵ⌋ the job may not wait any longer; HOLD is masked</td><td><code>sim.py · _mask</code></td></tr>
 <tr><td>Resource fit</td><td>START in a region is masked when it lacks free CPUs</td><td><code>sim.py · _mask</code></td></tr>
-<tr><td>Overflow</td><td>Taint active and no region has room: the pod starts at home anyway and is counted</td><td><code>sim.py · episode</code></td></tr>
-<tr><td>No migration</td><td>A started pod runs to the end in one region</td><td><code>sim.py · episode</code></td></tr>
+<tr><td>Overflow</td><td>Safety rule active and no region has room: the job starts at home anyway and is counted</td><td><code>sim.py · episode</code></td></tr>
+<tr><td>No migration</td><td>A started job runs to the end in one region</td><td><code>sim.py · episode</code></td></tr>
 </table>""", unsafe_allow_html=True)
     section("What the policy can and cannot see")
     st.markdown("""
@@ -261,9 +261,9 @@ with tab_rules:
 <tr><td style="font-weight:400;white-space:normal">Arrival, deadline, runtime <i>estimate</i>, CPUs, home region, latest safe start;
 past carbon; 24-hour forecast and its uncertainty band; free CPUs; runtime ratios from an earlier period</td>
 <td>True runtime; carbon of the current and future hours. The dashboard uses these only to draw what
-happened (running pods, CO₂ per hour), after the policy has decided.</td></tr>
+happened (running jobs, CO₂ per hour), after the policy has decided.</td></tr>
 </table>""", unsafe_allow_html=True)
-    st.markdown('<div class="note"><b>Emission of a pod</b> started at hour s in region m: '
+    st.markdown('<div class="note"><b>Emission of a job</b> started at hour s in region m: '
                 'p · Σ<sub>k</sub> clip(w − k, 0, 1) · C[s + k, m], plus D if m is not its home region. '
                 'Tests for every rule: <code>solution/tests/</code> and <code>dashboard/tests/</code>.</div>',
                 unsafe_allow_html=True)

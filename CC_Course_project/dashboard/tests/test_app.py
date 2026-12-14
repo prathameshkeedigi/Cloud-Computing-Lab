@@ -25,11 +25,11 @@ def _html(a):
 def test_r6_sections_present(at):
     html = _html(at)
     for r in REGIONS:
-        assert f'data-region="{r}"' in html                       # node card per region
+        assert f'data-region="{r}"' in html                       # region card per region
     for label in ["Arrived", "Waiting", "Running", "Finished", "CO₂ so far", "Saving vs place_now",
                   "Deadline misses", "Overflow starts"]:
         assert label in html, label
-    assert 'class="queue' in html                                  # pod queue panel
+    assert 'class="queue' in html                                  # job queue panel
     assert "capacity" in html.lower()
     keys = {w.key for w in at.slider} | {w.key for w in at.button} | {w.key for w in at.selectbox}
     for k in ["hour", "back", "fwd", "play", "policy", "D"]:
@@ -116,3 +116,22 @@ def test_r6_scenario_from_url():
     assert not b.exception
     assert b.session_state["scenario"]["start"] == "2024-11-04"          # default kept
     assert any("URL" in e.value for e in b.error)
+
+
+# R12: Kubernetes words would suggest Kubernetes was used; the project is a simulation and does not use it.
+# "Node.js" (the JavaScript runtime for the optional layout check) is allowed in the README.
+K8S = re.compile(r"kubernetes|k8s|\bpods?\b|\bnodes?\b|\btaint(?:s|ed)?\b|noschedule", re.I)
+ALLOWED = re.compile(r"Node\.js|\bnode tests\\layout_check\.js", re.I)
+
+
+def _k8s_hits(text):
+    return K8S.findall(ALLOWED.sub("", text))
+
+
+def test_r12_no_kubernetes_terms(at):
+    shown = [_html(at)] + [df.value.to_string() for df in at.dataframe] + [t.label for t in at.tabs]
+    shown += [w.label for w in list(at.slider) + list(at.selectbox) + list(at.button)]
+    assert not _k8s_hits("\n".join(shown)), _k8s_hits("\n".join(shown))
+    for f in [*DASH.glob("*.py"), DASH / "style.css", DASH / "README.md"]:
+        hits = _k8s_hits(f.read_text(encoding="utf-8"))
+        assert not hits, (f.name, hits)

@@ -1,6 +1,6 @@
 """R11: every component shows the same hour and the same numbers.
 
-For every policy and every hour of a scenario, the KPI tiles, region (node) cards, pod queue, started
+For every policy and every hour of a scenario, the KPI tiles, region cards, job queue, started
 list and both charts are built exactly as app.py builds them, and must agree with each other and with
 the simulator snapshot. A change in one component that is not matched in the others fails here."""
 import math
@@ -16,7 +16,7 @@ sys.path.insert(0, str(DASH))
 import backend as be
 import components as cp
 
-SCENARIOS = {"quiet": ("2024-11-04", 2), "busy": ("2024-12-22", 1)}   # busy: up to 157 pods waiting, 206 forced starts
+SCENARIOS = {"quiet": ("2024-11-04", 2), "busy": ("2024-12-22", 1)}   # busy: up to 157 jobs waiting, 206 forced starts
 D = 170.0
 
 
@@ -39,7 +39,7 @@ def kpi(html, key):
 def check_hour(tr, k):
     s = be.snapshot(tr, k)
     K = cp.kpi_tiles(s, tr, k)
-    N = cp.node_cards(tr, k, s)
+    N = cp.region_cards(tr, k, s)
     Qp = cp.queue_panel(s, tr)
     Sp = cp.started_panel(s)
 
@@ -50,7 +50,7 @@ def check_hour(tr, k):
     assert math.isclose(float(kpi(K, "co2_ref_g")), s["co2_ref_g"], rel_tol=1e-9, abs_tol=1e-9)
     assert kpi(K, "time") == str(s["time"])
 
-    # node cards agree with KPI tiles and with the trace
+    # region cards agree with KPI tiles and with the trace
     run, used, started, carbon = (attrs(N, n) for n in ["data-running", "data-used", "data-started", "data-carbon"])
     assert len(run) == len(used) == len(started) == len(carbon) == 5
     assert sum(run) == s["running"]
@@ -60,16 +60,16 @@ def check_hour(tr, k):
     clean = re.search(r'data-region="(\w+)"[^>]*>(?:(?!data-region).)*Cleanest now', N, flags=re.S).group(1)
     assert clean == be.REGIONS[int(np.argmin(tr.carbon[k]))]
 
-    # pod queue agrees with the KPI "Waiting" tile
+    # job queue agrees with the KPI "Waiting" tile
     assert attrs(Qp, "data-count") == [s["waiting"]]
-    shown = Qp.count('class="pod"')
+    shown = Qp.count('class="job"')
     assert shown == min(s["waiting"], cp.QUEUE_SHOWN)
     more = re.findall(r"\+ (\d+) more waiting", Qp)
     assert (int(more[0]) if more else 0) == s["waiting"] - shown
 
-    # started list agrees with the node cards
+    # started list agrees with the region cards
     assert attrs(Sp, "data-count") == [len(s["started_now"])] == [sum(started)]
-    assert Sp.count('class="pod"') == len(s["started_now"])
+    assert Sp.count('class="job"') == len(s["started_now"])
     return s
 
 
@@ -98,7 +98,7 @@ def test_r11_charts_agree_with_tiles(traces, sc, policy):
         assert pd.Timestamp(cursor.time.iat[0]) == s["time"]
         assert pd.Timestamp(past.time.max()) == s["time"]          # solid lines end at the cursor
         last = past[past.time == past.time.max()].set_index("Region").g
-        np.testing.assert_allclose(last[be.REGIONS].to_numpy(), tr.carbon[k])   # = node cards
+        np.testing.assert_allclose(last[be.REGIONS].to_numpy(), tr.carbon[k])   # = region cards
 
         co = cp.co2_chart(tr, k)
         lines, cur = co.layer[0].data, co.layer[-1].data
@@ -111,6 +111,6 @@ def test_r11_charts_agree_with_tiles(traces, sc, policy):
 
 
 def test_r11_busy_scenario_exercises_long_queue(traces):
-    """Guard: the busy scenario must really overflow the 30-pod queue view, else MU2-type bugs go unseen."""
+    """Guard: the busy scenario must really overflow the 30-job queue view, else MU2-type bugs go unseen."""
     assert max(t.queue.max() for (sc, _), t in traces.items() if sc == "busy") > cp.QUEUE_SHOWN
     assert any(t.totals["forced"] > 0 for (sc, _), t in traces.items() if sc == "busy")

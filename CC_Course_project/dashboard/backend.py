@@ -125,8 +125,8 @@ class Trace:
     hours: np.ndarray        # absolute slot indices shown
     times: pd.DatetimeIndex  # start time of each shown hour
     usage: np.ndarray        # (n, R) processors in use
-    running: np.ndarray      # (n, R) running pods
-    queue: np.ndarray        # (n,) pods waiting after the hour's decisions
+    running: np.ndarray      # (n, R) running jobs
+    queue: np.ndarray        # (n,) jobs waiting after the hour's decisions
     co2: np.ndarray          # (n,) gCO2 emitted in the hour by the policy
     co2_ref: np.ndarray      # (n,) same for place_now on the same jobs
     carbon: np.ndarray       # (n, R) observed carbon intensity
@@ -137,7 +137,7 @@ class Trace:
 def _job_table(sim, jobs, res):
     w = jobs.w.to_numpy(float)
     j = pd.DataFrame({
-        "pod": "pod-" + jobs.id.astype(int).astype(str),
+        "name": "job-" + jobs.id.astype(int).astype(str),
         "a": [x.a for x in sim.jobs], "d": [x.d for x in sim.jobs], "s_hat": [x.s_hat for x in sim.jobs],
         "w_hat": jobs.w_hat.to_numpy(float), "w": w, "procs": jobs.procs.to_numpy(int),
         "home": jobs.home.to_numpy(int), "p_kw": [x.p_kw for x in sim.jobs],
@@ -180,7 +180,7 @@ def build_trace(ctx, policy, D, start, days):
     j["overflow"] = ~j.index.isin(list(started_by_policy))
     forced = set(dec.loc[(dec.action != HOLD) & ~dec.hold_allowed, "job"])
     j["forced"] = j.index.isin(list(forced))
-    dec["pod"] = j.pod.to_numpy()[dec.job]
+    dec["name"] = j["name"].to_numpy()[dec.job]
     dec["decision"] = [("HOLD" if a == HOLD else f"START in {REGIONS[a]}") for a in dec.action]
 
     t0 = int(np.searchsorted(ctx.slot_start, t))
@@ -208,7 +208,7 @@ def build_trace(ctx, policy, D, start, days):
 
 def snapshot(tr, k):
     """State shown at hour index k (the hour starting at tr.times[k]), after that hour's decisions.
-    A miss is counted once its deadline has passed with the pod unfinished."""
+    A miss is counted once its deadline has passed with the job unfinished."""
     h = int(tr.hours[k])
     j = tr.jobs
     arrived = j.a <= h

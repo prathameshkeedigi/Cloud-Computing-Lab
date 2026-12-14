@@ -155,7 +155,7 @@ def test_r6_snapshot_counts(traces):
             assert s["waiting"] == t.queue[k] == len(s["queue"])
             assert s["running"] == t.running[k].sum()
             assert set(s["started_now"].index) == set(j.index[j.start == t.hours[k]])
-            assert (s["queue"].slack_h >= 1).all()          # a waiting pod still has HOLD allowed
+            assert (s["queue"].slack_h >= 1).all()          # a waiting job still has HOLD allowed
         last = tr.snapshot(t, len(t.hours) - 1)
         assert last["arrived"] == len(j) and math.isclose(last["co2_g"], j.E_g.sum(), rel_tol=1e-9)
         assert math.isclose(last["co2_ref_g"], t.ref_jobs.E_g.sum(), rel_tol=1e-9)

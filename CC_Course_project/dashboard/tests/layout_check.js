@@ -67,12 +67,12 @@ async function audit(page) {
       }
     }
     // our own HTML: no clipped text
-    for (const el of main.querySelectorAll(".kpi .val, .kpi .sub, .kpi .lab, .node-sub, .node-name, .pod-name, .pod-meta, .badge, .panel-head span, .chip, .sec span")) {
+    for (const el of main.querySelectorAll(".kpi .val, .kpi .sub, .kpi .lab, .region-sub, .region-name, .job-name, .job-meta, .badge, .panel-head span, .chip, .sec span")) {
       if (!visible(el)) continue;
       if (el.scrollWidth > el.clientWidth + 1) issues.push(`text cut off: "${el.textContent.trim().slice(0, 50)}" (${el.scrollWidth} > ${el.clientWidth})`);
     }
     // boxes inside a card must stay inside it
-    for (const card of main.querySelectorAll(".kpi, .node, .panel")) {
+    for (const card of main.querySelectorAll(".kpi, .region, .panel")) {
       if (!visible(card)) continue;
       const c = card.getBoundingClientRect();
       for (const ch of card.querySelectorAll("*")) {
@@ -96,7 +96,7 @@ async function audit(page) {
     await page.setViewport({ width: w, height: h });
     page.on("request", (r) => { const u = new URL(r.url()); if (!["localhost", "127.0.0.1"].includes(u.hostname) && u.protocol.startsWith("http")) external.add(u.hostname); });
     await page.goto(url, { waitUntil: "networkidle2", timeout: 180000 });
-    await page.waitForSelector(".nodes", { timeout: 180000 });
+    await page.waitForSelector(".regions", { timeout: 180000 });
     await settle(page);
     for (let i = 0; i < STEPS; i++) {
       const btn = await page.$(".st-key-fwd button");
@@ -104,7 +104,7 @@ async function audit(page) {
       await sleep(350);
     }
     await settle(page);
-    const views = [["live", null], ["evidence", "Evidence"], ["rules", "Rules and mapping"]];
+    const views = [["live", null], ["evidence", "Evidence"], ["rules", "Simulation rules"]];
     for (const [name, tab] of views) {
       if (tab) {
         const tabs = await page.$$('button[role="tab"]');

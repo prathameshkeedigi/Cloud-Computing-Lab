@@ -29,7 +29,7 @@ def badge(kind, icon, text):
 
 
 def fmt_co2(g):
-    """Per-pod emission: grams below 1 kg so small jobs do not read as 0.00 kg."""
+    """Per-job emission: grams below 1 kg so small jobs do not read as 0.00 kg."""
     if 0 < g < 1:
         return "< 1 g"
     return f"{g:,.0f} g" if g < 1000 else f"{g / 1000:,.2f} kg"
@@ -54,7 +54,7 @@ def kpi_tiles(s, tr, k):
   <div class="kpi"><div class="lab">Simulation time</div>
     <div class="val" data-kpi="time" data-v="{s['time']}">{s['time']:%d %b %H:%M}</div>
     <div class="sub">{s['time']:%A} · hour {k} since window start</div></div>
-  <div class="kpi"><div class="lab">Pods in this window ({tot['jobs']:,} jobs)</div>
+  <div class="kpi"><div class="lab">Jobs in this window ({tot['jobs']:,} in total)</div>
     <div class="split">
       <div><div class="lab">Arrived</div><div class="val" data-kpi="arrived" data-v="{s['arrived']}">{s['arrived']:,}</div></div>
       <div><div class="lab">Waiting</div><div class="val" data-kpi="waiting" data-v="{s['waiting']}">{s['waiting']:,}</div></div>
@@ -69,14 +69,14 @@ def kpi_tiles(s, tr, k):
     <div class="sub">so far · window end {tot['saving_pct']:+.2f} %</div></div>
   <div class="kpi"><div class="lab">Deadline misses</div>
     <div class="val" data-kpi="misses" data-v="{s['misses']}">{s['misses']}</div>
-    <div class="sub">window end: {tot['misses']} of {tot['jobs']:,} pods</div></div>
+    <div class="sub">window end: {tot['misses']} of {tot['jobs']:,} jobs</div></div>
   <div class="kpi"><div class="lab">Overflow starts</div>
     <div class="val" data-kpi="overflow" data-v="{s['overflow']}">{s['overflow']}</div>
     <div class="sub">window end: {tot['overflow']}</div></div>
 </div>"""
 
 
-def node_cards(tr, k, s):
+def region_cards(tr, k, s):
     c_now = tr.carbon[k]
     cleanest = int(np.argmin(c_now))
     started = s["started_now"]
@@ -96,29 +96,29 @@ def node_cards(tr, k, s):
         if not badges:
             badges.append(badge("neutral", "○", "Available" if used < be.CAPACITY else "Full"))
         cards.append(f"""
-<div class="node" data-region="{r}" data-carbon="{float(c_now[m])!r}" data-used="{used}" data-running="{int(tr.running[k, m])}"
+<div class="region" data-region="{r}" data-carbon="{float(c_now[m])!r}" data-used="{used}" data-running="{int(tr.running[k, m])}"
      data-started="{int((started.region == m).sum())}" style="--c:{RCOL[r]}">
-  <div class="node-head"><span class="node-name">{r}</span><span class="node-sub">{RNAME[r]}</span></div>
-  <div><div class="node-metric"><span class="big">{c_now[m]:.0f}</span><span class="unit">g CO₂/kWh</span></div></div>
-  <div class="node-cap">
+  <div class="region-head"><span class="region-name">{r}</span><span class="region-sub">{RNAME[r]}</span></div>
+  <div><div class="region-metric"><span class="big">{c_now[m]:.0f}</span><span class="unit">g CO₂/kWh</span></div></div>
+  <div class="region-cap">
     <div class="bar"><div class="fill{' over' if over else ''}" style="width:{pct:.1f}%"></div></div>
     <div class="txt"><span>Capacity used</span><span><b>{used}</b> / {be.CAPACITY} CPUs</span></div>
   </div>
-  <div class="node-stats">
-    <div>Running pods<b>{int(tr.running[k, m])}</b></div>
+  <div class="region-stats">
+    <div>Running jobs<b>{int(tr.running[k, m])}</b></div>
     <div>Started this hour<b>{int((started.region == m).sum())}</b></div>
   </div>
-  <div class="node-badges">{''.join(badges)}</div>
-  <div class="node-sub">Waiting pods with this home: {int(waiting_home.get(m, 0))}</div>
+  <div class="region-badges">{''.join(badges)}</div>
+  <div class="region-sub">Waiting jobs with this home: {int(waiting_home.get(m, 0))}</div>
 </div>""")
-    return f'<div class="nodes">{"".join(cards)}</div>'
+    return f'<div class="regions">{"".join(cards)}</div>'
 
 
 def queue_panel(s, tr):
     q = s["queue"]
-    head = f'<div class="panel-head" data-count="{len(q)}"><div class="ph">Pod queue</div><span>{len(q)} waiting · tightest slack first</span></div>'
+    head = f'<div class="panel-head" data-count="{len(q)}"><div class="ph">Job queue</div><span>{len(q)} waiting · tightest slack first</span></div>'
     if len(q) == 0:
-        return f'<div class="panel">{head}<div class="queue"><div class="empty">No pods waiting at this hour.</div></div></div>'
+        return f'<div class="panel">{head}<div class="queue"><div class="empty">No jobs waiting at this hour.</div></div></div>'
     rows = []
     for r in q.head(QUEUE_SHOWN).itertuples():
         home = REGIONS[r.home]
@@ -126,10 +126,10 @@ def queue_panel(s, tr):
         slack = int(r.slack_h)
         b = badge("warn", "⚠", f"Slack {slack} h") if slack <= 2 else badge("neutral", "◷", f"Slack {slack} h")
         rows.append(f"""
-<div class="pod">
-  <div class="pod-row"><span class="pod-name">{esc(r.pod)}</span>{b}</div>
-  <div class="pod-meta">{r.procs} CPUs · est. runtime {r.w_hat:.1f} h · home <span class="sw" style="--c:{RCOL[home]}"></span>{home}</div>
-  <div class="pod-taint">Taint <code>hold=NoSchedule</code> from {until:%d %b %H:%M}: must start by then</div>
+<div class="job">
+  <div class="job-row"><span class="job-name">{esc(r.name)}</span>{b}</div>
+  <div class="job-meta">{r.procs} CPUs · est. runtime {r.w_hat:.1f} h · home <span class="sw" style="--c:{RCOL[home]}"></span>{home}</div>
+  <div class="job-deadline">Latest safe start {until:%d %b %H:%M}: must start by then</div>
 </div>""")
     more = f'<div class="more">+ {len(q) - QUEUE_SHOWN} more waiting</div>' if len(q) > QUEUE_SHOWN else ""
     return f'<div class="panel">{head}<div class="queue">{"".join(rows)}</div>{more}</div>'
@@ -137,16 +137,16 @@ def queue_panel(s, tr):
 
 def started_panel(s):
     st_now = s["started_now"]
-    head = f'<div class="panel-head" data-count="{len(st_now)}"><div class="ph">Started this hour</div><span>{len(st_now)} pods scheduled</span></div>'
+    head = f'<div class="panel-head" data-count="{len(st_now)}"><div class="ph">Started this hour</div><span>{len(st_now)} jobs started</span></div>'
     if len(st_now) == 0:
-        return f'<div class="panel">{head}<div class="started"><div class="empty">No pod started at this hour.</div></div></div>'
+        return f'<div class="panel">{head}<div class="started"><div class="empty">No job started at this hour.</div></div></div>'
     rows = []
     for r in st_now.itertuples():
         home, reg = REGIONS[r.home], REGIONS[r.region]
         if r.overflow:
             b = badge("crit", "▲", "Overflow at home")
         elif r.forced:
-            b = badge("serious", "■", "Forced by taint")
+            b = badge("serious", "■", "Forced by safety rule")
         elif r.start > r.a:
             b = badge("good", "✓", f"Delayed {r.start - r.a} h")
         else:
@@ -155,9 +155,9 @@ def started_panel(s):
                  f'<span class="sw" style="--c:{RCOL[reg]}"></span>{reg} (moved)') if reg != home else \
                 f'<span class="sw" style="--c:{RCOL[reg]}"></span>{reg} (home)'
         rows.append(f"""
-<div class="pod">
-  <div class="pod-row"><span class="pod-name">{esc(r.pod)}</span>{b}</div>
-  <div class="pod-meta">{where} · {r.procs} CPUs · {fmt_co2(r.E_g)} CO₂</div>
+<div class="job">
+  <div class="job-row"><span class="job-name">{esc(r.name)}</span>{b}</div>
+  <div class="job-meta">{where} · {r.procs} CPUs · {fmt_co2(r.E_g)} CO₂</div>
 </div>""")
     return f'<div class="panel">{head}<div class="started">{"".join(rows)}</div></div>'
 

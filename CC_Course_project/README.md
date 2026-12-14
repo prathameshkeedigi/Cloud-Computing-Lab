@@ -58,8 +58,8 @@ uncertainty-aware rule `greedy_ua` **4.83 %**, point-forecast rule 2.26 %, uncer
 point RL 3.10 ± 0.08 %; zero deadline misses. The RL agent does not generalise to an unseen region (G-C not met by RL).
 Sources: `solution/results/baselines_aci.csv`, `solution/results/rl/rl_summary.csv`.
 
-**Dashboard:** a live, hour-by-hour replay of the real simulator (jobs as pods, regions as nodes, the deadline
-safety mask as a taint), plus the full-test evidence read from the result files. How to run it:
+**Dashboard:** a live, hour-by-hour replay of the real simulator (waiting jobs, the five grid regions, and the
+deadline safety rule), plus the full-test evidence read from the result files. How to run it:
 [`dashboard/README.md`](dashboard/README.md).
 
 ## 6. Folder guide

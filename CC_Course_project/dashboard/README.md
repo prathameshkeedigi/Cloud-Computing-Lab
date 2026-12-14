@@ -1,8 +1,8 @@
 # Dashboard: live replay of the carbon-aware scheduler
 
 A Streamlit page that replays the real simulator (`solution/src/sim.py`) with the real policies and the trained RL
-models, hour by hour. Jobs are shown as **pods**, grid regions as **nodes**, and the deadline safety mask as the
-taint `hold=NoSchedule`. Requirements, stated choices and the test for each requirement:
+models, hour by hour: which jobs wait, which start, in which grid region, and when the deadline safety rule
+(latest safe start) forces a start. Requirements, stated choices and the test for each requirement:
 [`docs/dashboard_requirements.md`](../docs/dashboard_requirements.md). Verification: `PROJECT_STATUS.md` checkpoint C18.
 
 ## 1. Run it (Windows CMD)
@@ -20,9 +20,9 @@ streamlit run app.py
 ## 2. What the page shows
 | Tab | Content |
 |---|---|
-| Live replay | Scenario form (policy, transfer cost D, window start, 1–7 days) → **Run replay**. Playback: back / play / forward, speed, hour slider. KPI tiles, 5 region cards (carbon now, CPUs used, running pods, taints), carbon chart, cumulative CO₂ vs `place_now`, decision log, pod queue (slack and taint per pod), pods started this hour |
+| Live replay | Scenario form (policy, transfer cost D, window start, 1–7 days) → **Run replay**. Playback: back / play / forward, speed, hour slider. KPI tiles, 5 region cards (carbon now, CPUs used, running jobs, status badges), carbon chart, cumulative CO₂ vs `place_now`, decision log, job queue (slack and latest safe start per job), jobs started this hour |
 | Evidence · full test period | Full-test results read from `solution/results/*.csv` when the page loads (savings, forecast coverage and error, deadline safety, leave-one-region-out) |
-| Rules and mapping | Kubernetes idea → project mapping; what every policy can and cannot see |
+| Simulation rules | The rules of the simulator (job, region, policy, safety rule, resource fit, overflow, no migration) and where each is in the code; what every policy can and cannot see |
 
 - Window numbers are for **that window only**; the full-test results are in the Evidence tab.
 - A scenario can be opened from the address bar, e.g. a busy day:
@@ -44,7 +44,7 @@ streamlit run app.py
 cd /d %USERPROFILE%\Desktop\Cloud-Computing-Lab\CC_Course_project\dashboard
 python -m pytest tests -q
 ```
-Expected: `61 passed` (about 1 min).
+Expected: `62 passed` (about 1 min).
 
 Layout check (R7, optional; needs Node.js and Google Chrome). Install the browser driver once, outside the repository:
 ```
